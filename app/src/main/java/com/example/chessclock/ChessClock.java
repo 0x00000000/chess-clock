@@ -142,13 +142,6 @@ public final class ChessClock {
     }
 
     /**
-     * The game has started but is not over.
-     */
-    public boolean inGame() {
-        return state == State.RUNNING || state == State.PAUSED;
-    }
-
-    /**
      * Snapshot for saving across activity recreation.
      * Pause first: a running turn is not saved.
      */

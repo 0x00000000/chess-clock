@@ -50,6 +50,7 @@ public class MainActivity extends Activity {
 
     private TextView[] clockViews;
     private Button pauseButton;
+    private Button resetButton;
     private Button settingsButton;
 
     private SoundPool soundPool;
@@ -67,11 +68,16 @@ public class MainActivity extends Activity {
             findViewById(R.id.clock_left), findViewById(R.id.clock_right)
         };
         pauseButton = findViewById(R.id.pause);
+        resetButton = findViewById(R.id.reset);
         settingsButton = findViewById(R.id.settings);
 
         setUpClockTouch(clockViews[ChessClock.LEFT], ChessClock.LEFT);
         setUpClockTouch(clockViews[ChessClock.RIGHT], ChessClock.RIGHT);
+
         pauseButton.setOnClickListener(v -> onPauseButton());
+
+        resetButton.setOnClickListener(v -> onResetButton());
+
         settingsButton.setOnClickListener(
             v -> startActivity(new Intent(this, SettingsActivity.class))
         );
@@ -156,12 +162,14 @@ public class MainActivity extends Activity {
                 clock.resume(now());
                 startTicking();
                 break;
-            case FINISHED:
-                clock = settings.newClock();
-                break;
             default:
                 break;
         }
+        render();
+    }
+
+    private void onResetButton() {
+        clock = settings.newClock();
         render();
     }
 
@@ -214,21 +222,28 @@ public class MainActivity extends Activity {
             case READY:
                 pauseButton.setText(R.string.pause);
                 pauseButton.setEnabled(false);
+                resetButton.setEnabled(false);
+                settingsButton.setEnabled(true);
                 break;
             case RUNNING:
                 pauseButton.setText(R.string.pause);
                 pauseButton.setEnabled(true);
+                resetButton.setEnabled(false);
+                settingsButton.setEnabled(false);
                 break;
             case PAUSED:
                 pauseButton.setText(R.string.resume);
                 pauseButton.setEnabled(true);
+                resetButton.setEnabled(false);
+                settingsButton.setEnabled(false);
                 break;
             case FINISHED:
-                pauseButton.setText(R.string.reset);
-                pauseButton.setEnabled(true);
+                pauseButton.setText(R.string.pause);
+                pauseButton.setEnabled(false);
+                resetButton.setEnabled(true);
+                settingsButton.setEnabled(false);
                 break;
         }
-        settingsButton.setEnabled(!clock.inGame());
     }
 
     private void hideSystemBars() {

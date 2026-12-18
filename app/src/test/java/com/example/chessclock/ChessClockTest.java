@@ -23,7 +23,6 @@ public class ChessClockTest {
         ChessClock c = getClock();
         assertEquals(ChessClock.State.READY, c.state());
         assertEquals(60_000, c.remaining(LEFT, 99_999));
-        assertFalse(c.inGame());
     }
 
     @Test
@@ -33,7 +32,6 @@ public class ChessClockTest {
         assertEquals(RIGHT, c.active());
         assertEquals(60_000, c.remaining(LEFT, 5_000));
         assertEquals(25_000, c.remaining(RIGHT, 5_000));
-        assertTrue(c.inGame());
     }
 
     @Test
@@ -64,7 +62,6 @@ public class ChessClockTest {
         assertEquals(20_000, c.remaining(RIGHT, 50_000));
         c.resume(50_000);
         assertEquals(15_000, c.remaining(RIGHT, 55_000));
-        assertTrue(c.inGame());
     }
 
     @Test
@@ -77,7 +74,6 @@ public class ChessClockTest {
         assertEquals(ChessClock.State.FINISHED, c.state());
         assertEquals(RIGHT, c.flagged());
         assertEquals(0, c.remaining(RIGHT, 40_000));
-        assertFalse(c.inGame());
     }
 
     @Test

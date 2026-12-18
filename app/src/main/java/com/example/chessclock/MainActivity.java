@@ -45,19 +45,15 @@ public class MainActivity extends Activity {
     };
 
     private ChessClock clock;
+    private Settings settings;
 
     private TextView[] clockViews;
     private Button pauseButton;
+    private Button settingsButton;
 
     private SoundPool soundPool;
     private int clickSound;
     private int alarmSound;
-
-    private int defaultLeftTime = 300;
-    private int defaultLeftIncrement = 3;
-    private int defaultRightTime = 300;
-    private int defaultRightIncrement = 3;
-    private boolean defaultSound = true;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -70,10 +66,14 @@ public class MainActivity extends Activity {
             findViewById(R.id.clock_left), findViewById(R.id.clock_right)
         };
         pauseButton = findViewById(R.id.pause);
+        settingsButton = findViewById(R.id.settings);
 
         setUpClockTouch(clockViews[ChessClock.LEFT], ChessClock.LEFT);
         setUpClockTouch(clockViews[ChessClock.RIGHT], ChessClock.RIGHT);
         pauseButton.setOnClickListener(v -> onPauseButton());
+        settingsButton.setOnClickListener(
+            v -> startActivity(new Intent(this, SettingsActivity.class))
+        );
 
         soundPool = new SoundPool.Builder()
             .setMaxStreams(2)
@@ -88,15 +88,18 @@ public class MainActivity extends Activity {
         alarmSound = soundPool.load(this, R.raw.alarm, 1);
 
         long[] saved = savedInstanceState == null ? null : savedInstanceState.getLongArray(KEY_CLOCK);
-        clock = saved != null ? ChessClock.restore(saved) : newClock();
+        settings = Settings.load(this);
+        clock = saved != null ? ChessClock.restore(saved) : settings.newClock();
     }
 
     @Override
     protected void onResume() {
         super.onResume();
         hideSystemBars();
+        settings = Settings.load(this);
+        // A game that has not started picks up new settings.
         if (clock.state() == ChessClock.State.READY) {
-            clock = newClock();
+            clock = settings.newClock();
         }
         render();
     }
@@ -130,7 +133,7 @@ public class MainActivity extends Activity {
             }
             ChessClock.State before = clock.state();
             if (clock.tap(player, now())) {
-                if (defaultSound) {
+                if (settings.soundOn) {
                     soundPool.play(clickSound, CLICK_VOLUME, CLICK_VOLUME, 1, 0, 1f);
                 }
                 startTicking();
@@ -153,7 +156,7 @@ public class MainActivity extends Activity {
                 startTicking();
                 break;
             case FINISHED:
-                clock = newClock();
+                clock = settings.newClock();
                 break;
             default:
                 break;
@@ -178,7 +181,7 @@ public class MainActivity extends Activity {
     }
 
     private void onTimeOut() {
-        if (defaultSound) {
+        if (settings.soundOn) {
             soundPool.play(alarmSound, ALARM_VOLUME, ALARM_VOLUME, 1, 0, 1f);
         }
         Vibrator vibrator = vibrator();
@@ -224,6 +227,7 @@ public class MainActivity extends Activity {
                 pauseButton.setEnabled(true);
                 break;
         }
+        settingsButton.setEnabled(!clock.inGame());
     }
 
     private void hideSystemBars() {
@@ -257,11 +261,6 @@ public class MainActivity extends Activity {
 
     private static long now() {
         return SystemClock.elapsedRealtime();
-    }
-
-    private ChessClock newClock() {
-        return new ChessClock(defaultLeftTime * 1000L, defaultLeftIncrement * 1000L,
-                defaultRightTime * 1000L, defaultRightIncrement * 1000L);
     }
 
 }

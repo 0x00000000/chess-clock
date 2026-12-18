@@ -67,6 +67,7 @@ public final class ChessClock {
     public boolean tap(int player, long now) {
         switch (state) {
             case READY:
+            case PAUSED:
                 active = other(player);
                 turnStartedAt = now;
                 state = State.RUNNING;

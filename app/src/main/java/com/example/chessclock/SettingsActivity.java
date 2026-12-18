@@ -7,7 +7,10 @@ import android.widget.Switch;
 
 public class SettingsActivity extends Activity {
 
-    private static final int MAX_TIME = 36000;
+    /**
+     * Times are entered in minutes but stored in seconds.
+     */
+    private static final int MAX_TIME_MINUTES = 600;
     private static final int MAX_INCREMENT = 60;
 
     private EditText leftTime;
@@ -30,9 +33,9 @@ public class SettingsActivity extends Activity {
 
         if (savedInstanceState == null) {
             Settings s = Settings.load(this);
-            leftTime.setText(String.valueOf(s.leftTime));
+            leftTime.setText(String.valueOf(toMinutes(s.leftTime)));
             leftIncrement.setText(String.valueOf(s.leftIncrement));
-            rightTime.setText(String.valueOf(s.rightTime));
+            rightTime.setText(String.valueOf(toMinutes(s.rightTime)));
             rightIncrement.setText(String.valueOf(s.rightIncrement));
             soundOn.setChecked(s.soundOn);
         }
@@ -42,21 +45,29 @@ public class SettingsActivity extends Activity {
     }
 
     private void save() {
-        Integer lt = read(leftTime, 1, MAX_TIME);
+        Integer lt = read(leftTime, 1, MAX_TIME_MINUTES);
         Integer li = read(leftIncrement, 0, MAX_INCREMENT);
-        Integer rt = read(rightTime, 1, MAX_TIME);
+        Integer rt = read(rightTime, 1, MAX_TIME_MINUTES);
         Integer ri = read(rightIncrement, 0, MAX_INCREMENT);
         if (lt == null || li == null || rt == null || ri == null) {
             return;
         }
         Settings s = new Settings();
-        s.leftTime = lt;
+        s.leftTime = toSeconds(lt);
         s.leftIncrement = li;
-        s.rightTime = rt;
+        s.rightTime = toSeconds(rt);
         s.rightIncrement = ri;
         s.soundOn = soundOn.isChecked();
         s.save(this);
         finish();
+    }
+
+    private static int toMinutes(int seconds) {
+        return (int) Math.ceil(seconds / 60.0);
+    }
+
+    private static int toSeconds(int minutes) {
+        return minutes * 60;
     }
 
     /**

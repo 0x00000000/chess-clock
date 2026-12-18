@@ -26,11 +26,12 @@ public class MainActivity extends Activity {
 
     private static final String KEY_CLOCK = "clock";
     private static final long TICK_MS = 50;
-    /** Quiet: the click should be heard by the players, not the whole room. */
+
     private static final float CLICK_VOLUME = 0.3f;
     private static final float ALARM_VOLUME = 0.8f;
 
     private final Handler handler = new Handler(Looper.getMainLooper());
+
     private final Runnable ticker = new Runnable() {
         @Override
         public void run() {

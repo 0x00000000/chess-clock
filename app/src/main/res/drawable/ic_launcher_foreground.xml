@@ -1,19 +1,41 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Two clock faces side by side, drawn inside the 66dp safe zone of the 108dp adaptive icon. -->
+<!--
+    A mechanical chess clock: a case with two plungers on top (the right one pressed)
+    and two windows showing 15 and 10. Sized to fill the 72dp visible area of the
+    108dp adaptive icon without being clipped by a circular mask. The windows are
+    holes in the case rather than dark fills, so the same drawable also works as the
+    monochrome (themed) icon.
+-->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
+
+    <!-- Plungers: left one up, right one pressed down. -->
     <path
         android:fillColor="@color/icon_foreground"
-        android:pathData="M28,40h52a4,4 0,0 1,4 4v24a4,4 0,0 1,-4 4h-52a4,4 0,0 1,-4 -4v-24a4,4 0,0 1,4 -4z" />
+        android:pathData="M32,35h14v4h-5v6h-4v-6h-5z" />
     <path
-        android:fillColor="@color/icon_background"
-        android:pathData="M40,46a10,10 0,1 1,0 20a10,10 0,1 1,0 -20zM68,46a10,10 0,1 1,0 20a10,10 0,1 1,0 -20zM34,36h12v4h-12zM62,36h12v4h-12z" />
+        android:fillColor="@color/icon_foreground"
+        android:pathData="M62,38.5h14v3.5h-5v3h-4v-3h-5z" />
+
+    <!-- Case with two window holes. -->
+    <path
+        android:fillColor="@color/icon_foreground"
+        android:fillType="evenOdd"
+        android:pathData="M27,45h54a5,5 0,0 1,5 5v18a5,5 0,0 1,-5 5h-54a5,5 0,0 1,-5 -5v-18a5,5 0,0 1,5 -5z
+            M28,49h22a2,2 0,0 1,2 2v16a2,2 0,0 1,-2 2h-22a2,2 0,0 1,-2 -2v-16a2,2 0,0 1,2 -2z
+            M58,49h22a2,2 0,0 1,2 2v16a2,2 0,0 1,-2 2h-22a2,2 0,0 1,-2 -2v-16a2,2 0,0 1,2 -2z" />
+
+    <!-- Digits: 15 in the left window, 10 in the right one. -->
     <path
         android:strokeColor="@color/icon_foreground"
-        android:strokeWidth="2.5"
+        android:strokeWidth="2.2"
         android:strokeLineCap="round"
-        android:pathData="M40,56v-7M40,56h5M68,56v-6M68,56l-4,3" />
+        android:strokeLineJoin="round"
+        android:pathData="M33,55L35,53V65
+            M46,53H40.5L40,58.5C41,57.7 42,57.5 43,57.5C45,57.5 46.5,59 46.5,61.2C46.5,63.5 45,65 42.8,65C41.5,65 40.3,64.4 39.7,63.5
+            M63,55L65,53V65
+            M70,56a3,3 0,0 1,6 0v6a3,3 0,0 1,-6 0z" />
 </vector>

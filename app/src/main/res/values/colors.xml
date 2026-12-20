@@ -6,6 +6,6 @@
     <color name="clock_active">#FF3A3A3A</color>
     <color name="clock_active_text">#FFD0D0D0</color>
     <color name="clock_flagged">#FFC62828</color>
-    <color name="icon_background">#FF2A2A2A</color>
-    <color name="icon_foreground">#FFF2F2F2</color>
+    <color name="icon_background">#FF3A3A3A</color>
+    <color name="icon_foreground">#FFD0D0D0</color>
 </resources>

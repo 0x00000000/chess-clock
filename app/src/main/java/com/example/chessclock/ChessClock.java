@@ -153,17 +153,17 @@ public final class ChessClock {
         };
     }
 
-    public static ChessClock restore(long[] s) {
-        ChessClock c = new ChessClock(s[0], s[1], s[2], s[3]);
-        c.remaining[LEFT] = s[4];
-        c.remaining[RIGHT] = s[5];
-        c.state = State.values()[(int) s[6]];
-        c.active = (int) s[7];
-        c.flagged = (int) s[8];
-        if (c.state == State.RUNNING) {
-            c.state = State.PAUSED;
+    public static ChessClock restore(long[] saved) {
+        ChessClock chessClock = new ChessClock(saved[0], saved[1], saved[2], saved[3]);
+        chessClock.remaining[LEFT] = saved[4];
+        chessClock.remaining[RIGHT] = saved[5];
+        chessClock.state = State.values()[(int) saved[6]];
+        chessClock.active = (int) saved[7];
+        chessClock.flagged = (int) saved[8];
+        if (chessClock.state == State.RUNNING) {
+            chessClock.state = State.PAUSED;
         }
-        return c;
+        return chessClock;
     }
 
     /**

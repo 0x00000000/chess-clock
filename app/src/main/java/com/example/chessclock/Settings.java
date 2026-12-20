@@ -28,13 +28,13 @@ final class Settings {
 
     static Settings load(Context context) {
         SharedPreferences p = prefs(context);
-        Settings s = new Settings();
-        s.leftTime = p.getInt(LEFT_TIME, DEFAULT_TIME);
-        s.leftIncrement = p.getInt(LEFT_INCREMENT, DEFAULT_INCREMENT);
-        s.rightTime = p.getInt(RIGHT_TIME, DEFAULT_TIME);
-        s.rightIncrement = p.getInt(RIGHT_INCREMENT, DEFAULT_INCREMENT);
-        s.soundOn = p.getBoolean(SOUND_ON, DEFAULT_SOUND_ON);
-        return s;
+        Settings settings = new Settings();
+        settings.leftTime = p.getInt(LEFT_TIME, DEFAULT_TIME);
+        settings.leftIncrement = p.getInt(LEFT_INCREMENT, DEFAULT_INCREMENT);
+        settings.rightTime = p.getInt(RIGHT_TIME, DEFAULT_TIME);
+        settings.rightIncrement = p.getInt(RIGHT_INCREMENT, DEFAULT_INCREMENT);
+        settings.soundOn = p.getBoolean(SOUND_ON, DEFAULT_SOUND_ON);
+        return settings;
     }
 
     void save(Context context) {

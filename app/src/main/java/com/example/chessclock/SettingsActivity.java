@@ -13,11 +13,11 @@ public class SettingsActivity extends Activity {
     private static final int MAX_TIME_MINUTES = 600;
     private static final int MAX_INCREMENT = 60;
 
-    private EditText leftTime;
-    private EditText leftIncrement;
-    private EditText rightTime;
-    private EditText rightIncrement;
-    private Switch soundOn;
+    private EditText leftTimeEdit;
+    private EditText leftIncrementEdit;
+    private EditText rightTimeEdit;
+    private EditText rightIncrementEdit;
+    private Switch soundOnSwitch;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -25,19 +25,19 @@ public class SettingsActivity extends Activity {
         setContentView(R.layout.activity_settings);
         Insets.padForSystemBars(findViewById(R.id.root));
 
-        leftTime = findViewById(R.id.left_time);
-        leftIncrement = findViewById(R.id.left_increment);
-        rightTime = findViewById(R.id.right_time);
-        rightIncrement = findViewById(R.id.right_increment);
-        soundOn = findViewById(R.id.sound_on);
+        leftTimeEdit = findViewById(R.id.left_time);
+        leftIncrementEdit = findViewById(R.id.left_increment);
+        rightTimeEdit = findViewById(R.id.right_time);
+        rightIncrementEdit = findViewById(R.id.right_increment);
+        soundOnSwitch = findViewById(R.id.sound_on);
 
         if (savedInstanceState == null) {
             Settings s = Settings.load(this);
-            leftTime.setText(String.valueOf(toMinutes(s.leftTime)));
-            leftIncrement.setText(String.valueOf(s.leftIncrement));
-            rightTime.setText(String.valueOf(toMinutes(s.rightTime)));
-            rightIncrement.setText(String.valueOf(s.rightIncrement));
-            soundOn.setChecked(s.soundOn);
+            leftTimeEdit.setText(String.valueOf(toMinutes(s.leftTime)));
+            leftIncrementEdit.setText(String.valueOf(s.leftIncrement));
+            rightTimeEdit.setText(String.valueOf(toMinutes(s.rightTime)));
+            rightIncrementEdit.setText(String.valueOf(s.rightIncrement));
+            soundOnSwitch.setChecked(s.soundOn);
         }
 
         findViewById(R.id.save).setOnClickListener(v -> save());
@@ -45,19 +45,24 @@ public class SettingsActivity extends Activity {
     }
 
     private void save() {
-        Integer lt = read(leftTime, 1, MAX_TIME_MINUTES);
-        Integer li = read(leftIncrement, 0, MAX_INCREMENT);
-        Integer rt = read(rightTime, 1, MAX_TIME_MINUTES);
-        Integer ri = read(rightIncrement, 0, MAX_INCREMENT);
-        if (lt == null || li == null || rt == null || ri == null) {
+        Integer leftTime = read(leftTimeEdit, 1, MAX_TIME_MINUTES);
+        Integer leftIncrement = read(leftIncrementEdit, 0, MAX_INCREMENT);
+        Integer rightTime = read(rightTimeEdit, 1, MAX_TIME_MINUTES);
+        Integer rightIncrement = read(rightIncrementEdit, 0, MAX_INCREMENT);
+        if (
+            leftTime == null
+            || leftIncrement == null
+            || rightTime == null
+            || rightIncrement == null
+        ) {
             return;
         }
         Settings s = new Settings();
-        s.leftTime = toSeconds(lt);
-        s.leftIncrement = li;
-        s.rightTime = toSeconds(rt);
-        s.rightIncrement = ri;
-        s.soundOn = soundOn.isChecked();
+        s.leftTime = toSeconds(leftTime);
+        s.leftIncrement = leftIncrement;
+        s.rightTime = toSeconds(rightTime);
+        s.rightIncrement = rightIncrement;
+        s.soundOn = soundOnSwitch.isChecked();
         s.save(this);
         finish();
     }

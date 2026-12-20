@@ -58,10 +58,21 @@ public class ChessClockTest {
         c.tap(LEFT, 0);
         c.pause(10_000);
         assertEquals(ChessClock.State.PAUSED, c.state());
-        assertFalse(c.tap(RIGHT, 11_000));
         assertEquals(20_000, c.remaining(RIGHT, 50_000));
         c.resume(50_000);
         assertEquals(15_000, c.remaining(RIGHT, 55_000));
+    }
+
+    @Test
+    public void tapWhilePausedStartsOtherClockWithoutIncrement() {
+        ChessClock c = getClock();
+        c.tap(LEFT, 0);
+        c.pause(10_000);
+        assertTrue(c.tap(RIGHT, 50_000));
+        assertEquals(ChessClock.State.RUNNING, c.state());
+        assertEquals(LEFT, c.active());
+        assertEquals(20_000, c.remaining(RIGHT, 55_000));
+        assertEquals(55_000, c.remaining(LEFT, 55_000));
     }
 
     @Test

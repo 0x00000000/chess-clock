@@ -58,7 +58,8 @@ public final class ChessClock {
     /**
      * A player tapped their clock.
      *
-     * <p>In a new game, a tap on either clock starts the other one.
+     * <p>In a new or paused game, a tap on either clock starts the other one,
+     * with no increment.
      * While running, only a tap on the running clock counts: it adds
      * that player's increment and starts the other clock.
      *

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Шаховий годинник</string>
+    <string name="pause">Пауза</string>
+    <string name="resume">Далі</string>
+    <string name="reset">Скинути</string>
+    <string name="keep_playing">Продовжити гру</string>
+    <string name="settings">Налаштування</string>
+    <string name="clock_left">Білі (ліворуч)</string>
+    <string name="clock_right">Чорні (праворуч)</string>
+    <string name="time_minutes">Час, хвилини</string>
+    <string name="increment_seconds">Додавання, секунди</string>
+    <string name="sound_on">Звук увімкнено</string>
+    <string name="save">Зберегти</string>
+    <string name="cancel">Скасувати</string>
+    <string name="reset_confirm">Ви впевнені, що хочете скинути годинник?</string>
+    <string name="error_range">Введіть число від %1$d до %2$d</string>
+</resources>

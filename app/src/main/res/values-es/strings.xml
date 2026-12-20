@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Reloj de ajedrez</string>
+    <string name="pause">Pausa</string>
+    <string name="resume">Seguir</string>
+    <string name="reset">Reiniciar</string>
+    <string name="keep_playing">Seguir jugando</string>
+    <string name="settings">Ajustes</string>
+    <string name="clock_left">Blancas (izquierda)</string>
+    <string name="clock_right">Negras (derecha)</string>
+    <string name="time_minutes">Tiempo, minutos</string>
+    <string name="increment_seconds">Incremento, segundos</string>
+    <string name="sound_on">Sonido activado</string>
+    <string name="save">Guardar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="reset_confirm">¿Seguro que quieres reiniciar el reloj?</string>
+    <string name="error_range">Introduce un número entre %1$d y %2$d</string>
+</resources>

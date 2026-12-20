@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Pendule d\'échecs</string>
+    <string name="pause">Pause</string>
+    <string name="resume">Reprendre</string>
+    <string name="reset">Réinitialiser</string>
+    <string name="keep_playing">Continuer</string>
+    <string name="settings">Paramètres</string>
+    <string name="clock_left">Blancs (à gauche)</string>
+    <string name="clock_right">Noirs (à droite)</string>
+    <string name="time_minutes">Temps, minutes</string>
+    <string name="increment_seconds">Incrément, secondes</string>
+    <string name="sound_on">Son activé</string>
+    <string name="save">Enregistrer</string>
+    <string name="cancel">Annuler</string>
+    <string name="reset_confirm">Voulez-vous vraiment réinitialiser la pendule\u00A0?</string>
+    <string name="error_range">Saisissez un nombre entre %1$d et %2$d</string>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Schachuhr</string>
+    <string name="pause">Pause</string>
+    <string name="resume">Weiter</string>
+    <string name="reset">Zurücksetzen</string>
+    <string name="keep_playing">Weiterspielen</string>
+    <string name="settings">Einstellungen</string>
+    <string name="clock_left">Weiß (links)</string>
+    <string name="clock_right">Schwarz (rechts)</string>
+    <string name="time_minutes">Zeit, Minuten</string>
+    <string name="increment_seconds">Inkrement, Sekunden</string>
+    <string name="sound_on">Ton an</string>
+    <string name="save">Speichern</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="reset_confirm">Möchtest du die Uhr wirklich zurücksetzen?</string>
+    <string name="error_range">Gib eine Zahl von %1$d bis %2$d ein</string>
+</resources>

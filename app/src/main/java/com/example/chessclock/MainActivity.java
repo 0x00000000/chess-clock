@@ -2,6 +2,7 @@ package com.example.chessclock;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.Context;
 import android.content.Intent;
 import android.media.AudioAttributes;
@@ -169,8 +170,15 @@ public class MainActivity extends Activity {
     }
 
     private void onResetButton() {
-        clock = settings.newClock();
-        render();
+        new AlertDialog.Builder(this)
+            .setMessage(R.string.reset_confirm)
+            .setPositiveButton(R.string.reset, (dialog, which) -> {
+                clock = settings.newClock();
+                render();
+            })
+            .setNegativeButton(R.string.keep_playing, null)
+            .setOnDismissListener(dialog -> hideSystemBars())
+            .show();
     }
 
     /** 
@@ -234,7 +242,7 @@ public class MainActivity extends Activity {
             case PAUSED:
                 pauseButton.setText(R.string.resume);
                 pauseButton.setEnabled(true);
-                resetButton.setEnabled(false);
+                resetButton.setEnabled(true);
                 settingsButton.setEnabled(false);
                 break;
             case FINISHED:
